@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | BatStateU Lost & Found</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="feed.html" aria-label="BatStateU Lost and Found"
+          >⌕</a
+        >
+        <nav class="nav">
+          <a href="user-dashboard.html" title="Dashboard"
+            >⌂<span>Dashboard</span></a
+          >
+          <a href="feed.html" title="Feed">▦<span>Feed</span></a>
+          <a href="report-item.html" title="Report item"
+            >＋<span>Report</span></a
+          >
+          <a href="my-listings.html" title="My listings"
+            >▤<span>My Listings</span></a
+          >
+          <a href="notifications.html" title="Notifications"
+            >♧<span>Alerts</span></a
+          >
+          <a href="profile.html" class="active" title="Profile"
+            >⚙<span>Profile</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="index.html" id="logoutBtn" title="Sign out">⇥</a>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <label class="search"
+            ><span>⌕</span
+            ><input
+              type="search"
+              placeholder="Search for an item..."
+              aria-label="Search listings"
+          /></label>
+          <div class="top-actions">
+            <a class="icon-btn" href="feed.html" title="Browse">▦</a>
+            <a class="icon-btn" href="notifications.html" title="Notifications"
+              >♧</a
+            >
+            <a class="avatar" id="userAvatar" href="profile.html" title="Profile">S</a>
+          </div>
+        </header>
+        <section class="content">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">Account settings</div>
+              <h1>My Profile</h1>
+              <p class="subtitle">
+                Manage your account and contact information.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="profile-row" style="margin-bottom: 25px">
+              <div class="profile-avatar" id="profileAvatar">S</div>
+              <div>
+                <h2 style="margin: 0 0 4px" id="profileName">Loading...</h2>
+                <p class="subtitle" id="profileSummary"></p>
+              </div>
+            </div>
+            <div class="form-grid" id="profileDetails">
+              <div class="form-group">
+                <label>First name</label>
+                <p id="viewFirstName" style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">--</p>
+              </div>
+              <div class="form-group">
+                <label>Last name</label>
+                <p id="viewLastName" style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">--</p>
+              </div>
+              <div class="form-group">
+                <label>School email</label>
+                <p id="viewEmail" style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">--</p>
+              </div>
+              <div class="form-group">
+                <label>Student number</label>
+                <p id="viewStudentNumber" style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">--</p>
+              </div>
+              <div class="form-group">
+                <label>Campus</label>
+                <p id="viewCampus" style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">--</p>
+              </div>
+              <div class="form-group">
+                <label>Contact number</label>
+                <p id="viewContactNumber" style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">--</p>
+              </div>
+              <div class="form-group full">
+                <button class="btn btn-primary" type="button" id="contactAdminBtn">
+                  Contact an administrator to change your profile details
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/profile.js"></script>
+  </body>
+</html>

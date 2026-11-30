@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | BatStateU Lost & Found</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app" id="adminApp" style="visibility: hidden">
+      <aside class="sidebar">
+        <a class="brand" href="admin-dashboard.html" aria-label="BatStateU Lost and Found">⌕</a>
+        <nav class="nav">
+          <a href="admin-dashboard.html" class="active" title="Dashboard">⌂<span>Dashboard</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="index.html" id="logoutBtn" title="Sign out">⇥</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <span class="helper">Signed in as Administrator</span>
+          <div class="top-actions">
+            <span class="avatar" title="Administrator">A</span>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">Administration</div>
+              <h1>Admin Dashboard</h1>
+              <p class="subtitle">
+                Monitor portal activity and manage the campus community.
+              </p>
+            </div>
+            <span class="chip active">Administrator</span>
+          </div>
+
+          <p id="adminMessage" class="notice" role="status" aria-live="polite" hidden></p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-icon">♙</div>
+              <strong id="statUsers">--</strong><small>Registered students</small>
+            </div>
+            <div class="stat">
+              <div class="stat-icon">▤</div>
+              <strong id="statListings">--</strong><small>Total listings</small>
+            </div>
+            <div class="stat">
+              <div class="stat-icon">⌕</div>
+              <strong id="statLost">--</strong><small>Lost items</small>
+            </div>
+            <div class="stat">
+              <div class="stat-icon">✓</div>
+              <strong id="statFound">--</strong><small>Found items</small>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <section class="panel">
+              <h2>Recent listing activity</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Campus</th>
+                      <th>Posted by</th>
+                      <th>Type</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2>Administration tools</h2>
+              <p>
+                <button class="btn btn-light" type="button" id="openListings">▤ Manage listings</button>
+              </p>
+              <p>
+                <button class="btn btn-outline" type="button" id="openUsers">♙ Manage users</button>
+              </p>
+              <div class="notice">
+                Administrators can remove inappropriate listings and manage
+                student accounts. Administrators cannot post listings or claim items.
+              </div>
+            </section>
+          </div>
+
+          <!-- MANAGE LISTINGS -->
+          <section class="panel" id="listingsPanel" style="display: none; margin-top: 24px">
+            <div class="page-heading">
+              <div>
+                <h2>All listings</h2>
+                <p class="subtitle">Delete listings that are jokes or not serious.</p>
+              </div>
+              <button class="btn btn-outline" type="button" data-close-panel>Close</button>
+            </div>
+            <input class="field" type="search" id="listingSearch"
+                   placeholder="Search by item, campus or poster..." style="margin-bottom: 14px" />
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Campus</th>
+                    <th>Posted by</th>
+                    <th>Date posted</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="listingsBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- MANAGE USERS -->
+          <section class="panel" id="usersPanel" style="display: none; margin-top: 24px">
+            <div class="page-heading">
+              <div>
+                <h2>Registered students</h2>
+                <p class="subtitle">Edit a student's details, or delete the account.</p>
+              </div>
+              <button class="btn btn-outline" type="button" data-close-panel>Close</button>
+            </div>
+            <input class="field" type="search" id="userSearch"
+                   placeholder="Search by name, email or campus..." style="margin-bottom: 14px" />
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Full name</th>
+                    <th>Email</th>
+                    <th>Campus</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
