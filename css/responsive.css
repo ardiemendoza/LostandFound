@@ -75,10 +75,10 @@ video {
    PHONE / SMALL TABLET  (up to 768px)
    ========================================================== */
 @media (max-width: 768px) {
-  /* ----- Sidebar becomes a bottom navigation bar ----- */
+  /* ----- Sidebar becomes a full-width bottom navigation bar ----- */
   .app {
     display: block !important;
-    padding-bottom: 76px !important;
+    padding-bottom: 72px !important;
   }
 
   .sidebar {
@@ -88,66 +88,58 @@ video {
     right: 0 !important;
     bottom: 0 !important;
     width: 100% !important;
+    max-width: none !important;
     height: auto !important;
-    min-height: 62px !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    padding: 0 0 env(safe-area-inset-bottom, 0px) 0 !important;
+    display: flex !important;
     flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 6px 6px !important;
-    gap: 4px !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 0 !important;
     z-index: 1000 !important;
-    overflow-x: auto;
+    overflow: hidden !important;
   }
 
   .sidebar .brand {
     display: none !important;
   }
 
-  .sidebar .nav {
-    display: flex !important;
-    flex-direction: row !important;
-    flex: 1 1 auto !important;
-    justify-content: space-around !important;
-    align-items: center !important;
-    gap: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: auto !important;
+  /* Unwrap the groups so every item (links + Logout) is an equal
+     share of the bar and the bar is filled edge to edge */
+  .sidebar .nav,
+  .sidebar .sidebar-bottom {
+    display: contents !important;
   }
 
-  .sidebar .nav a {
+  .sidebar .nav a,
+  .sidebar .sidebar-bottom a {
     flex: 1 1 0 !important;
+    width: auto !important;
     min-width: 0 !important;
+    height: auto !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    padding: 6px 2px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 6px 2px !important;
+    gap: 3px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
     font-size: 18px !important;
     line-height: 1.1 !important;
   }
 
-  .sidebar .nav a span {
+  .sidebar .nav a span,
+  .sidebar .sidebar-bottom a span {
     display: block !important;
-    margin-top: 2px;
-    font-size: 10px !important;
-    white-space: nowrap;
-  }
-
-  .sidebar-bottom {
     margin: 0 !important;
-    padding: 0 !important;
-    display: flex !important;
-    flex: 0 0 auto;
-  }
-
-  .sidebar-bottom .logout-btn {
-    padding: 5px 8px;
-    font-size: 16px;
-  }
-
-  .sidebar-bottom .logout-btn span {
-    font-size: 10px;
+    font-size: 10px !important;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   /* ----- Main area ----- */
@@ -311,11 +303,13 @@ video {
     display: none !important;
   }
 
-  .sidebar .nav a {
+  .sidebar .nav a,
+  .sidebar .sidebar-bottom a {
     font-size: 16px !important;
   }
 
-  .sidebar .nav a span {
+  .sidebar .nav a span,
+  .sidebar .sidebar-bottom a span {
     font-size: 9px !important;
   }
 }
