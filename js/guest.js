@@ -45,6 +45,27 @@
   });
 
   // ------------------------------------------
+  // Logout button (sidebar): really sign out, then go to the sign-in page
+  // ------------------------------------------
+  document.addEventListener("click", async function (event) {
+    const logout = event.target.closest(".logout-btn");
+    if (!logout) return;
+
+    event.preventDefault();
+
+    try {
+      if (window.supabaseClient) {
+        await window.supabaseClient.auth.signOut();
+      }
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+
+    localStorage.removeItem("currentUser");
+    window.location.href = "index.html";
+  });
+
+  // ------------------------------------------
   // Popup message
   // ------------------------------------------
   function showGuestMessage() {
@@ -142,6 +163,13 @@
     if (LOCKED_PAGES.test(link.getAttribute("href"))) {
       link.classList.add("guest-locked");
     }
+  });
+
+  // Guests have nothing to log out of
+  document.querySelectorAll(".logout-btn").forEach(function (button) {
+    button.title = "Sign in";
+    const label = button.querySelector("span");
+    if (label) label.textContent = "Sign in";
   });
 
   document.querySelectorAll(".top-actions .avatar").forEach(function (avatar) {

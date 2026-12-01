@@ -60,6 +60,88 @@ function getOwnerEmail(item) {
 // ==========================================
 // ITEM DETAILS PAGE
 // ==========================================
+// REPORTER CONTACT POPUP
+// ==========================================
+
+function showReporterContact(item) {
+    if (document.getElementById("reporterModal")) {
+        return;
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "reporterModal";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.style.cssText =
+        "position:fixed;inset:0;background:rgba(10,20,45,.55);display:flex;" +
+        "align-items:center;justify-content:center;z-index:9999;padding:20px";
+
+    const numberRow = item.contactNumber
+        ? '<div class="helper" style="margin-top:10px">Contact number</div>' +
+          '<div style="font-weight:700">' + escapeHTML(item.contactNumber) + "</div>"
+        : "";
+
+    overlay.innerHTML =
+        '<div style="background:#fff;border-radius:16px;max-width:400px;width:100%;' +
+        'padding:28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)">' +
+        '<div style="font-size:38px;margin-bottom:8px">✉</div>' +
+        '<h3 style="margin:0 0 8px;color:#10285a">Contact the reporter</h3>' +
+        '<p class="subtitle" style="margin:0 0 18px">Use these details to reach the person who posted this item.</p>' +
+        '<div style="background:#f3f6fc;border-radius:12px;padding:14px;margin-bottom:18px;text-align:left">' +
+        '<div class="helper">Name</div>' +
+        '<div style="font-weight:700;margin-bottom:10px">' +
+        escapeHTML(item.postedBy || "Not provided") + "</div>" +
+        '<div class="helper">Email</div>' +
+        '<div style="font-weight:700;overflow-wrap:anywhere" id="reporterEmail">' +
+        escapeHTML(item.contactEmail) + "</div>" +
+        numberRow +
+        "</div>" +
+        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+        '<button class="btn btn-outline" type="button" id="reporterCopy">Copy email</button>' +
+        '<button class="btn btn-primary" type="button" id="reporterClose">Close</button>' +
+        "</div></div>";
+
+    document.body.appendChild(overlay);
+
+    function close() {
+        overlay.remove();
+        document.removeEventListener("keydown", onKey);
+    }
+
+    function onKey(event) {
+        if (event.key === "Escape") {
+            close();
+        }
+    }
+
+    overlay.addEventListener("click", function(event) {
+        if (event.target === overlay) {
+            close();
+        }
+    });
+
+    document.getElementById("reporterClose").addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+
+    document.getElementById("reporterCopy").addEventListener("click", async function() {
+        const button = this;
+
+        try {
+            await navigator.clipboard.writeText(item.contactEmail);
+            button.textContent = "Copied!";
+        } catch (error) {
+            // Clipboard blocked: select the text so it can be copied by hand
+            const range = document.createRange();
+            range.selectNodeContents(document.getElementById("reporterEmail"));
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Press Ctrl+C";
+        }
+    });
+}
+
+// ==========================================
 
 const claimForm = document.getElementById("claimForm");
 
@@ -267,7 +349,9 @@ if (claimForm) {
         const contactLink = document.getElementById("contactReporter");
 
         if (item.contactEmail) {
-            contactLink.href = "mailto:" + encodeURIComponent(item.contactEmail);
+            contactLink.addEventListener("click", function() {
+                showReporterContact(item);
+            });
         } else {
             contactLink.hidden = true;
         }
