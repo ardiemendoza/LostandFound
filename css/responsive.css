@@ -28,6 +28,19 @@
   letter-spacing: 0.2px;
 }
 
+/* ---------- Photo upload box must never be wider than its container ---------- */
+.upload {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.upload input[type="file"] {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 /* ---------- Never let anything push the page sideways ---------- */
 html,
 body {
@@ -223,6 +236,48 @@ video {
   .profile-row {
     flex-wrap: wrap;
     gap: 14px;
+  }
+
+  /* Grid/flex children may shrink below their content width (fixes sideways scrolling) */
+  .form-grid > *,
+  .form-group {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  /* Photo upload box */
+  .upload {
+    width: 100% !important;
+    padding: 18px 12px !important;
+    text-align: center;
+  }
+
+  .upload * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .upload input[type="file"] {
+    display: block !important;
+    width: 100% !important;
+    margin: 14px 0 0 !important;
+    font-size: 14px !important;
+    white-space: normal;
+  }
+
+  .upload #photoPreview,
+  #photoPreview {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  #photoPreview img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
   }
 
   /* Tables scroll sideways inside their box instead of breaking the page */
