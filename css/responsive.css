@@ -1,0 +1,321 @@
+/* ==========================================================
+   RESPONSIVE LAYER - loaded AFTER css/style.css on every page.
+   Desktop look is untouched; everything below only applies on
+   tablets and phones, plus the Logout button style.
+   ========================================================== */
+
+/* ---------- Logout button (all screen sizes) ---------- */
+.sidebar-bottom .logout-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sidebar-bottom .logout-btn span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Never let anything push the page sideways ---------- */
+html,
+body {
+  max-width: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+.main,
+.content {
+  min-width: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================
+   TABLET  (up to 1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+  .stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .two-col,
+  .details-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================================
+   PHONE / SMALL TABLET  (up to 768px)
+   ========================================================== */
+@media (max-width: 768px) {
+  /* ----- Sidebar becomes a bottom navigation bar ----- */
+  .app {
+    display: block !important;
+    padding-bottom: 76px !important;
+  }
+
+  .sidebar {
+    position: fixed !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 62px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 6px 6px !important;
+    gap: 4px !important;
+    z-index: 1000 !important;
+    overflow-x: auto;
+  }
+
+  .sidebar .brand {
+    display: none !important;
+  }
+
+  .sidebar .nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex: 1 1 auto !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  .sidebar .nav a {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 2px !important;
+    font-size: 18px !important;
+    line-height: 1.1 !important;
+  }
+
+  .sidebar .nav a span {
+    display: block !important;
+    margin-top: 2px;
+    font-size: 10px !important;
+    white-space: nowrap;
+  }
+
+  .sidebar-bottom {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex: 0 0 auto;
+  }
+
+  .sidebar-bottom .logout-btn {
+    padding: 5px 8px;
+    font-size: 16px;
+  }
+
+  .sidebar-bottom .logout-btn span {
+    font-size: 10px;
+  }
+
+  /* ----- Main area ----- */
+  .main {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .topbar {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+  }
+
+  .topbar .search {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .topbar .search input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .content {
+    padding: 18px 14px 24px !important;
+  }
+
+  h1 {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 20px !important;
+  }
+
+  /* ----- Headings, filters, forms ----- */
+  .page-heading {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .page-heading > .btn,
+  .page-heading > a.btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .filters {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .filters .filter-select,
+  .filters select {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+
+  .form-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .form-grid .form-group.full,
+  .form-grid .full {
+    grid-column: auto !important;
+  }
+
+  .panel {
+    padding: 18px !important;
+  }
+
+  .profile-row {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* Tables scroll sideways inside their box instead of breaking the page */
+  .table-wrap table {
+    min-width: 520px;
+  }
+
+  /* Easier to tap, and stops iOS from zooming into inputs */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  /* ----- Sign in / register / reset pages ----- */
+  .auth-page {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh;
+  }
+
+  .auth-art {
+    padding: 26px 20px !important;
+    min-height: 0 !important;
+    gap: 14px;
+  }
+
+  .auth-art h1 {
+    font-size: 24px !important;
+  }
+
+  .auth-form-side {
+    padding: 24px 18px 40px !important;
+  }
+
+  .auth-box {
+    width: 100% !important;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Detail page */
+  .detail-main-image {
+    height: 240px !important;
+    min-height: 0 !important;
+  }
+
+  .thumb-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================
+   SMALL PHONES  (up to 520px)
+   ========================================================== */
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .stats {
+    gap: 10px !important;
+  }
+
+  .stat {
+    padding: 14px !important;
+  }
+
+  .stat strong {
+    font-size: 24px !important;
+  }
+
+  .topbar .top-actions .icon-btn {
+    display: none !important;
+  }
+
+  .sidebar .nav a {
+    font-size: 16px !important;
+  }
+
+  .sidebar .nav a span {
+    font-size: 9px !important;
+  }
+}
